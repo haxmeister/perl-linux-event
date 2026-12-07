@@ -901,19 +901,26 @@ If shell syntax is actually desired, invoke a shell explicitly:
       'printf "%s\n" "$HOME"',
   ]
 
+=head1 CHILD SIGNAL MASK
+
 =head2 unblock_signals
 
-By default, a spawned program inherits the parent's blocked signal mask.
-If the parent uses C<Linux::Event::Kernel::Signal>, those watched signals
-may be blocked in its child as well. Use this option to unblock selected
-signals in the new program:
+By default, a spawned program inherits the calling thread's signal mask.
+If the parent uses L<Linux::Event::Kernel::Signal>, watched signals may
+also be blocked in the child. Use this option to unblock selected signals
+in the new program:
 
   use POSIX qw(SIGINT SIGTERM);
+
   my $process = Linux::Event::Kernel::Process->spawn(
-      loop => $loop,
+      loop    => $loop,
       command => ['my-program'],
+
       unblock_signals => [SIGINT, SIGTERM],
-      on_exit => sub ($p) { ... },
+
+      on_exit => sub ($self) {
+          ...
+      },
   );
 
 Pass an array reference of Linux signal numbers. An empty list, C<undef>,

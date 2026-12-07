@@ -650,6 +650,11 @@ unblocked.
 
 This preserves application-owned signal-mask policy.
 
+A spawned child normally inherits the calling thread's signal mask. If you
+use L<Linux::Event::Kernel::Process> to start a child, use its
+C<unblock_signals> option to unblock selected signals in the child without
+changing this thread's mask.
+
 =head1 DO NOT ALSO EXPECT %SIG TO HANDLE THE SAME SIGNAL
 
 A Signal subscription is not an additional observer layered on top of an
