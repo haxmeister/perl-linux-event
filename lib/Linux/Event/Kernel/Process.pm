@@ -3,7 +3,7 @@ use v5.36;
 use strict;
 use warnings;
 
-our $VERSION = '0.120';
+our $VERSION = '0.121';
 
 use Carp qw(croak);
 use Errno ();
@@ -916,11 +916,18 @@ signals in the new program:
       on_exit => sub ($p) { ... },
   );
 
-The option is an array of Linux signal numbers. The default is an empty
-array. The mask is copied at spawn time, then the listed signals are
-removed from the child's mask. The parent's mask and all other blocked
-signals are unchanged. Signal dispositions are not changed by this option.
-This works with both immediate and deferred attachment.
+Pass an array reference of Linux signal numbers. An empty list, C<undef>,
+or leaving out the option keeps the usual inherited mask.
+
+When the child starts, Process copies the calling thread's current signal
+mask and removes the listed signals from the copy. If you create a detached
+Process, this happens when you add it to a Loop, not when you call C<spawn>.
+The list of signals is copied when you call C<spawn>.
+
+The parent's mask and all other blocked signals stay the same. This option
+does not change how the child handles a signal. For example, it does not
+make a program respond to a signal that it chooses to ignore. C<SIGKILL>
+and C<SIGSTOP> cannot be blocked, so listing them has no effect.
 
 =head1 WHEN THE CHILD IS ACTUALLY STARTED
 

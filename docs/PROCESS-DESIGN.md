@@ -182,10 +182,14 @@ restores a safe state.
 
 ## Signals
 
-`spawn(unblock_signals => [...])` removes selected signals from the child
-mask using POSIX spawn attributes. The caller's mask is unchanged; by
-default the child inherits it. A signalfd-based supervisor should unblock
-its shutdown signals for the child, unless the child requires them blocked.
+`spawn(unblock_signals => [...])` removes selected signals from the child's
+blocked signal mask. The list is copied when `spawn()` is called. When the
+child starts, POSIX spawn attributes apply the new mask to the child only.
+The calling thread's mask stays the same. An empty list, or leaving out the
+option, keeps the usual inherited mask without a mask query. A supervisor
+that uses signalfd can unblock its shutdown signals for the child, unless
+the child needs those signals blocked. This option does not change signal
+handlers or ignored signals.
 
 `signal($number)` uses `pidfd_send_signal`, so it cannot accidentally target a
 new process that later reused the same numeric PID. Failure is reported through
