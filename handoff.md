@@ -1,5 +1,15 @@
 # Linux::Event Handoff
 
+## 0.121 PROCESS SIGNAL MASK RELEASE PREPARATION (2026-12-06)
+
+[PR #45](https://github.com/haxmeister/perl-linux-event/pull/45), branch
+`fix/process-spawn-signal-mask`, adds `unblock_signals` to Process spawn.
+The original change passed all eight Perl matrix jobs, distribution,
+performance and ASan/UBSan checks. The release preparation updates module
+versions, CPAN metadata, documentation and focused regression tests.
+Verify CI on the new head before merging. Do not merge without maintainer
+approval. Tagging, GitHub publication and CPAN upload remain separate steps.
+
 ## 0.120 MAINTENANCE RELEASE PREPARATION (2026-11-14)
 
 Linux::Event 0.119 has been published to GitHub and CPAN. Two CPAN Testers

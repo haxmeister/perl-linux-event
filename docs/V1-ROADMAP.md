@@ -21,6 +21,11 @@ clean semantic fit, focused correctness tests, realistic benchmarks where
 performance is the reason for the work, and an acceptable maintenance cost.
 Rejected and neutral experiments remain useful evidence.
 
+**Process update (2026-12-06):** Version 0.121 is in release preparation.
+Process spawn can now unblock selected signals in a child without changing
+the parent or default signal inheritance. This is a small core improvement
+for signalfd-based process supervisors. See PR #45.
+
 **Maintenance update (2026-11-14):** Linux::Event 0.119 was published.
 Subsequent ARM64/OpenSSL 4 CPAN Testers reports exposed an unclean TLS EOF
 classification error. PR #43 fixed it, and the ARM64/OpenSSL 4.0.3
