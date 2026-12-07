@@ -182,6 +182,11 @@ restores a safe state.
 
 ## Signals
 
+`spawn(unblock_signals => [...])` removes selected signals from the child
+mask using POSIX spawn attributes. The caller's mask is unchanged; by
+default the child inherits it. A signalfd-based supervisor should unblock
+its shutdown signals for the child, unless the child requires them blocked.
+
 `signal($number)` uses `pidfd_send_signal`, so it cannot accidentally target a
 new process that later reused the same numeric PID. Failure is reported through
 the structured Process error contract.

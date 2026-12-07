@@ -1,5 +1,10 @@
 Revision history for Linux-Event
 
+Next (development)
+    - Add Process spawn unblock_signals to adjust the child signal mask
+      without changing the parent or the default inheritance behavior.
+      This lets signalfd-based supervisors stop ordinary child programs.
+
 0.120  2026-11-14
     - Fix unclean TLS EOF classification with OpenSSL 4.0. OpenSSL may
       report an abrupt peer close through SSL_ERROR_SYSCALL while keeping

@@ -180,6 +180,11 @@ sub spawn ($class, %option) {
         $env = \%copy;
     }
 
+    my $unblock = delete($option{unblock_signals}) // [];
+    croak 'spawn(): unblock_signals must be an array reference'
+        if ref($unblock) ne 'ARRAY';
+    my @unblock = map { _integer('spawn():', 'unblock_signals entry', $_, 1, SIGRTMAX) } @$unblock;
+
     my %stdio;
     for my $name (qw(stdin stdout stderr)) {
         $stdio{$name} = exists($option{$name})
@@ -225,7 +230,7 @@ sub spawn ($class, %option) {
     return $class->_new_object(
         descriptor => $descriptor, loop => $loop, data => $data,
         mode => 'spawn', command => \@command, cwd => $cwd, env => $env,
-        stdio => \%stdio, reap => 1,
+        stdio => \%stdio, reap => 1, unblock_signals => \@unblock,
     );
 }
 
@@ -373,6 +378,7 @@ sub _attach_to_loop ($self, $loop) {
             my $result = _spawn(
                 $self->{command}, $self->{env}, $self->{cwd},
                 $stdin_fd, $stdout_fd, $stderr_fd, \@close_fds,
+                $self->{unblock_signals},
             );
             ($self->{pid}, $self->{pidfd}) = @$result;
             1;
@@ -894,6 +900,27 @@ If shell syntax is actually desired, invoke a shell explicitly:
       '-c',
       'printf "%s\n" "$HOME"',
   ]
+
+=head2 unblock_signals
+
+By default, a spawned program inherits the parent's blocked signal mask.
+If the parent uses C<Linux::Event::Kernel::Signal>, those watched signals
+may be blocked in its child as well. Use this option to unblock selected
+signals in the new program:
+
+  use POSIX qw(SIGINT SIGTERM);
+  my $process = Linux::Event::Kernel::Process->spawn(
+      loop => $loop,
+      command => ['my-program'],
+      unblock_signals => [SIGINT, SIGTERM],
+      on_exit => sub ($p) { ... },
+  );
+
+The option is an array of Linux signal numbers. The default is an empty
+array. The mask is copied at spawn time, then the listed signals are
+removed from the child's mask. The parent's mask and all other blocked
+signals are unchanged. Signal dispositions are not changed by this option.
+This works with both immediate and deferred attachment.
 
 =head1 WHEN THE CHILD IS ACTUALLY STARTED
 
