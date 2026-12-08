@@ -1,5 +1,14 @@
 # Linux::Event Handoff
 
+## 0.122 SOCKET SIGPIPE RELEASE PREPARATION (2026-12-07)
+
+[PR #46](https://github.com/haxmeister/perl-linux-event/pull/46), branch
+`fix/socket-sigpipe`, fixes plain socket SIGPIPE without changing global
+signal settings. Original patch CI and PXDE tests passed. Release prep
+updates versions, metadata and focused documentation only. Verify CI
+on the release head before merging with maintainer approval. No tag,
+GitHub release or CPAN upload yet.
+
 ## 0.121 PROCESS SIGNAL MASK RELEASE PREPARATION (2026-12-06)
 
 [PR #45](https://github.com/haxmeister/perl-linux-event/pull/45), branch
